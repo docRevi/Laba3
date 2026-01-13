@@ -1,0 +1,41 @@
+@startuml FBT
+
+class FBT {
+  - root: FBTNode*
+  ---
+  + FBT()
+  + ~FBT()
+  + Insert(val: int): void
+  + Remove(val: int): void
+  + Search(val: int): FBTNode*
+  + IsFull(): bool
+  + Size(): int
+  + Clear(): void
+  + Serialize(out: ostream): void
+  + Deserialize(in: istream): void
+  + PrintInOrder(): void
+  + PrintPreOrder(): void
+  + PrintPostOrder(): void
+  + PrintLevelOrder(): void
+  - validateFull(node: FBTNode*): bool
+}
+
+class FBTNode {
+  val: int
+  left: FBTNode*
+  right: FBTNode*
+  parent: FBTNode*
+  ---
+  + FBTNode(val: int, parent: FBTNode* = nullptr)
+}
+
+FBT o-- FBTNode : contains
+FBTNode --> FBTNode : left
+FBTNode --> FBTNode : right
+FBTNode --> FBTNode : parent
+
+note right of FBT
+  Full Binary Tree (каждый узел имеет 0 или 2 потомка)
+end note
+
+@enduml
